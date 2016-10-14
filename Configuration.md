@@ -4,6 +4,33 @@
 
 ### Sample
 
+    <contentSearch>
+      <indexConfigurations>
+        <testAlgoliaIndexConfiguration type="Score.ContentSearch.Algolia.AlgoliaIndexConfiguration, Score.ContentSearch.Algolia">
+          <DocumentOptions type="Sitecore.ContentSearch.DocumentBuilderOptions, Sitecore.ContentSearch">
+            <indexAllFields>true</indexAllFields>
+            <!--<include hint="list:AddIncludedTemplate">
+              <HomePage>{9CAAECFD-3BEB-44B1-9BE5-F7E30811EF2D}</HomePage>
+              <ContentPage>{520A275F-6104-4690-8BCD-36B86BAD8D4E}</ContentPage>
+            </include>-->
+            <exclude hint="list:AddExcludedField">
+          <TagsProcessor type="Score.ContentSearch.Algolia.AlgoliaTagsProcessor, Score.ContentSearch.Algolia">
+          </TagsProcessor>
+          <fields hint="raw:AddComputedIndexField">
+          </fields>
+          <fieldReaders type="Sitecore.ContentSearch.FieldReaders.FieldReaderMap, Sitecore.ContentSearch">
+            <mapFieldByTypeName hint="raw:AddFieldReaderByFieldTypeName">
+              <fieldReader fieldTypeName="date|datetime"                                      fieldNameFormat="{0}" fieldReaderType="Score.ContentSearch.Algolia.FieldReaders.DateFieldReader, Score.ContentSearch.Algolia" />
+              <fieldReader fieldTypeName="droplink|droptree|grouped droplink|tree"            fieldNameFormat="{0}" fieldReaderType="Score.ContentSearch.Algolia.FieldReaders.ReferenceFieldReader, Score.ContentSearch.Algolia" />
+              <fieldReader fieldTypeName="number"                                             fieldNameFormat="{0}" fieldReaderType="Score.ContentSearch.Algolia.FieldReaders.NumberFieldReader, Score.ContentSearch.Algolia" />
+              <fieldReader fieldTypeName="geolocation"                                        fieldNameFormat="{0}" fieldReaderType="Score.ContentSearch.Algolia.FieldReaders.GeoLocationFieldReader, Score.ContentSearch.Algolia" />
+            </mapFieldByTypeName>
+          </fieldReaders>
+          <documentBuilderType>Score.ContentSearch.Algolia.AlgoliaDocumentBuilder, Score.ContentSearch.Algolia</documentBuilderType>
+        </testAlgoliaIndexConfiguration>
+      </indexConfigurations>
+    </contentSearch>
+
 ### DocumentOptions exclusions
 
 Recommended index strategy with Algolia is `Domain Index`. You can find more details in my blog [post](http://jockstothecore.com/indexing-patterns-in-sitecore/). Only business related fields are stored in the index with that pattern. Some extra fields to be added to exclusion list:
