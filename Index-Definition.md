@@ -46,7 +46,7 @@ Additional configuration added:
 Custom Configuration:
 
 * `ShowInSearchResultsFieldName` - field name that defines if item should be added to the index. No value in that field excludes item from index. This configuration extends standard sitecore features  - Root and Templates list. By default all Items are indexed.
-* `MaxFieldLength` - defines max content length in field that will be pushed to the index. This is a solution for default content size Algolia limitation. https://www.algolia.com/doc/faq/basics/is-there-a-size-limit-for-my-index-records. Default value is 4000 bytes.    
+ 
 
 ### Sample
 
@@ -55,6 +55,5 @@ Custom Configuration:
            <Database>master</Database>
            <Root>/sitecore/content/Home</Root>
            <ShowInSearchResultsFieldName>Show In Search Results</ShowInSearchResultsFieldName>
-           <MaxFieldLength>4000</MaxFieldLength>
         </crawler>
     </locations>
