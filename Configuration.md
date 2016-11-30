@@ -2,11 +2,16 @@
 
 `AlgoliaIndexConfiguration` inherited from `ProviderIndexConfiguration`. It includes only ane additional property `TagsProcessor`
 
+Custom Configuration:
+* `MaxFieldLength` - defines max content length in field that will be pushed to the index. This is a solution for default content size Algolia limitation. https://www.algolia.com/doc/faq/basics/is-there-a-size-limit-for-my-index-records. Default value is 4000 bytes.   
+
+
 ### Sample
 
     <contentSearch>
       <indexConfigurations>
         <testAlgoliaIndexConfiguration type="Score.ContentSearch.Algolia.AlgoliaIndexConfiguration, Score.ContentSearch.Algolia">
+          <MaxFieldLength>4000</MaxFieldLength>
           <DocumentOptions type="Sitecore.ContentSearch.DocumentBuilderOptions, Sitecore.ContentSearch">
             <indexAllFields>true</indexAllFields>
             <!--<include hint="list:AddIncludedTemplate">
