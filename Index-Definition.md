@@ -4,10 +4,10 @@
 
 Additional configuration added:
 
-`applicationId` - Algolia Application ID
-`fullApiKey` - Algolia Api Key. This key should have permissions for Index management and should be secured. Do not use this key for search operations from UI.
-`indexName` - Algolia index name. Index will be created automatically if it does not exist. 
-`site` - site name as it is defines in Sitecore config <sites> sections. If site is defined, fields can generate site specific content like full url to page.   
+* `applicationId` - Algolia Application ID
+* `fullApiKey` - Algolia Api Key. This key should have permissions for Index management and should be secured. Do not use this key for search operations from UI.
+* `indexName` - Algolia index name. Index will be created automatically if it does not exist. 
+* `site` - site name as it is defines in Sitecore config <sites> sections. If site is defined, fields can generate site specific content like full url to page.   
 
 ### Sample
 
@@ -45,8 +45,8 @@ Additional configuration added:
 
 Custom Configuration:
 
-`ShowInSearchResultsFieldName` - field name that defines if item should be added to the index. No value in that field excludes item from index. This configuration extends standard sitecore features  - Root and Templates list. By default all Items are indexed.
-`MaxFieldLength` - defines max content length in field that will be pushed to the index. This is a solution for default content size Algolia limitation. https://www.algolia.com/doc/faq/basics/is-there-a-size-limit-for-my-index-records. Default value is 4000 bytes.    
+* `ShowInSearchResultsFieldName` - field name that defines if item should be added to the index. No value in that field excludes item from index. This configuration extends standard sitecore features  - Root and Templates list. By default all Items are indexed.
+* `MaxFieldLength` - defines max content length in field that will be pushed to the index. This is a solution for default content size Algolia limitation. https://www.algolia.com/doc/faq/basics/is-there-a-size-limit-for-my-index-records. Default value is 4000 bytes.    
 
 ### Sample
 
